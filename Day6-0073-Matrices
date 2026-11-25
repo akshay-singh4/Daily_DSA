@@ -1,0 +1,31 @@
+Question : 73. Set Matrix Zeroes
+Given an m x n integer matrix matrix, if an element is 0, set its entire row and column to 0's.
+You must do it in place.
+
+Explanation : In the first loop we identify all the rows and columns where 0s exist and then we use another loop to mark these rows and columns as '0'.
+Using a 'm' sized array for storing rows with zero and the same(just with n) for columns prevent repetetive storage of rows as in the case of pushing 
+row/column each time we hit 0. (My first approach was the latter one which got me 36ms of processing time)
+
+Solution :
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+        int m=matrix.size(),n=matrix[0].size(),i,j;
+        vector<int>arr_i(m,0),arr_j(n,0);
+        for(i=0;i<m;i++){
+            for(j=0;j<n;j++){
+                if(matrix[i][j]==0){
+                    arr_i[i]=1;
+                    arr_j[j]=1;
+                }
+            }
+        }
+        for(i=0;i<m;i++){
+            for(j=0;j<n;j++){
+                if(arr_i[i]==1 or arr_j[j]==1){
+                    matrix[i][j]=0;
+                }
+            }
+        }
+    }
+};
