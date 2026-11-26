@@ -1,0 +1,59 @@
+Question : 289. Game of Life
+According to Wikipedia's article: "The Game of Life, also known simply as Life, is a cellular automaton devised by the British mathematician 
+John Horton Conway in 1970."
+The board is made up of an m x n grid of cells, where each cell has an initial state: live (represented by a 1) or dead (represented by a 0). 
+Each cell interacts with its eight neighbors (horizontal, vertical, diagonal) using the following four rules (taken from the above Wikipedia article):
+
+Any live cell with fewer than two live neighbors dies as if caused by under-population.
+Any live cell with two or three live neighbors lives on to the next generation.
+Any live cell with more than three live neighbors dies, as if by over-population.
+Any dead cell with exactly three live neighbors becomes a live cell, as if by reproduction.
+The next state of the board is determined by applying the above rules simultaneously to every cell in the current state of the m x n grid board.
+In this process, births and deaths occur simultaneously.
+
+Given the current state of the board, update the board to reflect its next state.
+Note that you do not need to return anything.
+
+Explanation : Here the logic was simple yet implementation was hefty due to multiple 'if' conditions used in neighbour checking. 
+I accessed each element in the board and checked if its neighbours were live or dead and maintained a count.
+Then i implemented the rules for updation, as the state change was simultaneous I had to check the given board and update the newer one.
+
+Solution : 
+class Solution {
+public:
+    void gameOfLife(vector<vector<int>>& board) {
+        int p,q,r,s,count;
+        vector<vector<int>>ans=board;
+        int m=board.size(),n=board[0].size();
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                count=0;
+                p=i-1,q=j-1,r=i+1,s=j+1;
+
+                //neighbour checks for counting live/dead neighbours
+                if(p>=0 and q>=0 and board[p][q]==1) count++;
+                if(p>=0 and s<n and board[p][s]==1) count++;
+                if(r<m and q>=0 and board[r][q]==1) count++;
+                if(r<m and s<n and board[r][s]==1) count++;
+                if(p>=0 and board[p][j]==1) count++;
+                if(r<m and board[r][j]==1) count++;
+                if(q>=0 and board[i][q]==1) count++;
+                if(s<n and board[i][s]==1) count++;
+
+                //implementing rules:-
+                if(count<2 and board[i][j]==1)
+                {
+                    ans[i][j]=0;
+                }
+                else if(count >3 and board[i][j]==1){
+                    ans[i][j]=0;
+                }
+                else if(count==3 and board[i][j]==0){
+                    ans[i][j]=1;
+                }
+            }
+        }
+        board = ans;
+    }
+};
+Note the comments are added so that there is a clear distinction between conditions for rules and neighbour checking.
