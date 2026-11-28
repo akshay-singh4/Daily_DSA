@@ -1,0 +1,57 @@
+Question :-
+54. Spiral Matrix
+Given an m x n matrix, return all elements of the matrix in spiral order.
+Example 1:
+Input: matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [1,2,3,6,9,8,7,4,5]
+Example 2:
+Input: matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+Output: [1,2,3,4,8,12,11,10,9,5,6,7]
+ 
+Explanation :-
+Here the key thing was to analyze/decide all the activities happening in a single iteration(of the outer loop).
+Each iteration does :-
+Top row : left to right access.
+Rightmost row : top to bottom access.
+bottom row : right to left access.
+leftmost row : bottom to top access.
+The if conditions for bottom and left row were tricky to identify but they are necessary because without it we would access the last row or column 
+twice in the end(useful in rectangular matrices).When we have a column in the end left-right condn is necessary and
+when we have a row -- bottom-top is necessary.
+
+Solution :-
+Note : The comments are added for better understanding!
+class Solution {
+public:
+    vector<int> spiralOrder(vector<vector<int>>& matrix) {
+        int top=0,left=0,bottom =matrix.size()-1,right=matrix[0].size()-1;
+        vector<int>ans(0);
+        while(top<=bottom and left<=right){
+            //1.top : left to right
+            for(int c=left;c<=right;c++){
+                ans.push_back(matrix[top][c]);
+            }
+            top++;
+            //2.right : top to bottom
+            for(int r=top;r<=bottom;r++){
+                ans.push_back(matrix[r][right]);
+            }
+            right--;
+            //3.bottom : right to left
+            if(top<=bottom){
+                for(int c=right;c>=left;c--){
+                    ans.push_back(matrix[bottom][c]);
+                }
+                bottom--;
+            }
+            //4.left : bottom to top
+            if(left<=right){
+                for(int r=bottom;r>=top;r--){
+                    ans.push_back(matrix[r][left]);
+                }
+                left++;
+            }
+        }
+        return ans;
+    }
+};
