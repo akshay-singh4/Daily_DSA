@@ -1,0 +1,29 @@
+Question :-
+383. Ransom Note
+Given two strings ransomNote and magazine, return true if ransomNote can be constructed by using the letters from magazine and false otherwise.
+Each letter in magazine can only be used once in ransomNote.(Only lowercase letters are used)
+
+Explanation :-
+Was a very easy question was solved by using two loops one to store magazine letters and their frequencies in a hash table and the other to crpsscheck if letters 
+outside magazine were used in ransomNote.Key used was the same in both the loops.
+
+Solution :-
+class Solution {
+public:
+    bool canConstruct(string ransomNote, string magazine) {
+        int m=magazine.size(),n=ransomNote.size(),index=0,i;
+        vector<int>vec1(26);
+        for(i=0;i<m;i++){
+            index = magazine[i]%26;
+            vec1[index]++;
+        }
+        for(i=0;i<n;i++){
+            index = ransomNote[i]%26;
+            if(vec1[index]<=0){
+                return false;
+            }
+            vec1[index]--;
+        }
+        return true;
+    }
+};
