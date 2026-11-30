@@ -1,0 +1,29 @@
+Question : 
+242. Valid Anagram
+Given two strings s and t, return true if t is an anagram of s, and false otherwise
+
+Explanation :-
+Here I increment in the hashtable from 's' and decrement for every letter in 't' so at the end if they are are an anagram, hash table would be
+filled with zeroes.
+
+Solution :-
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        vector<int>vec1(26);
+        int index_s,index_t,i;
+        if(s.size()!=t.size()) return false;
+        for(i = 0;i<s.size();i++){
+            index_s = s[i]%26;
+            index_t = t[i]%26;
+            vec1[index_s]++;
+            vec1[index_t]--;
+        }
+        for(int i:vec1){
+            if(i!=0){
+                return false;
+            }
+        }
+        return true;
+    }
+};
